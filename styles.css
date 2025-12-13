@@ -5,6 +5,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Garante que o scroll não fique preso atrás do cabeçalho fixo */
+:target {
+  scroll-margin-top: 100px;
+}
+
 body {
   background-color: #FAFAFA; 
   color: #1F2937;

@@ -137,6 +137,9 @@ export const Footer: React.FC = () => {
               <p className="text-zinc-400 text-xs tracking-wider font-light">
                 © {currentYear} Daniel Feitosa Consultoria.
               </p>
+              <p className="text-xs text-zinc-500 mt-2">
+                Políticas de Privacidade e Termos de Uso conforme LGPD.
+              </p>
           </div>
           
            {/* Developer Credit - Centered & Refined */}

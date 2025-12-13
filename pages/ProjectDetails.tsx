@@ -281,11 +281,22 @@ export const ProjectDetails: React.FC = () => {
                 className="relative flex-none w-[85vw] md:w-[600px] aspect-[16/9] snap-center cursor-pointer group rounded-lg overflow-hidden"
                 onClick={() => setActiveImage(idx)}
               >
-                <img 
-                  src={img} 
-                  alt={`Gallery ${idx}`} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                />
+                  {img.toLowerCase().endsWith('.mp4') ? (
+                    <video
+                      src={img}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                    />
+                  ) : (
+                    <img 
+                      src={img} 
+                      alt={`Gallery ${idx}`} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                    />
+                  )}
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300" />
                 <div className="absolute bottom-4 left-4 p-2 bg-black/50 backdrop-blur rounded opacity-0 group-hover:opacity-100 transition-opacity">
                   <Maximize2 size={20} className="text-white" />
