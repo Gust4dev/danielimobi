@@ -10,7 +10,7 @@ export const PROPERTIES: Property[] = [
     price: "R$ 2.250.000",
     features: "3 Suítes • Alto Padrão",
     type: 'live',
-    image: "/images/Vendas/opcao1/opcao1-2.webp",
+    image: "/images/Vendas/opcao1/opcao1-6.webp",
     tag: "ALTO PADRÃO"
   },
   {
