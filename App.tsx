@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { Analytics } from "@vercel/analytics/react"
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -25,6 +26,7 @@ const App: React.FC = () => {
           <Route path="/vendas/:id" element={<SalesDetails />} />
         </Routes>
       </Suspense>
+      <Analytics />
     </Router>
   );
 };
