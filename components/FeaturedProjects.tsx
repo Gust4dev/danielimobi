@@ -217,18 +217,141 @@ export const FeaturedProjects: React.FC = () => {
              </motion.div>
           </div>
 
-          {/* === PROJETO 3: DOMUS BLACK (A Grife) === */}
+          {/* === PROJETO 3: UNION AMÉRICAS === */}
           <div className="grid md:grid-cols-12 gap-8 items-center">
              
-             {/* IMAGEM INTERATIVA (Esquerda - FLIPPED) */}
+             {/* IMAGEM INTERATIVA */}
+             <motion.div 
+               initial={shouldDisableAnimations ? {} : { opacity: 0, x: -50 }}
+               whileInView={shouldDisableAnimations ? {} : { opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               whileHover={shouldDisableAnimations ? {} : { scale: 1.02 }}
+               transition={{ duration: 0.4 }}
+               onClick={() => handleProjectClick('UNION')}
+               className="md:col-span-7 relative group cursor-pointer"
+             >
+                {/* Glow Dourado - skip on mobile */}
+                {!shouldDisableBlur && (
+                  <div className="absolute -inset-1 bg-yellow-600/0 group-hover:bg-yellow-600/20 blur-xl transition-all duration-500 -z-10" />
+                )}
+
+                <div className={`relative h-[500px] md:h-[600px] w-full overflow-hidden ${shouldDisableBlur ? 'shadow-lg' : 'shadow-2xl'} bg-white`}>
+                   <div className="absolute inset-4 border border-white/30 z-20 pointer-events-none" />
+                   
+                   <img 
+                       src="/images/UNION AMERICAS/Union-Americas-32.webp" 
+                       alt="UNION AMÉRICAS" 
+                       // AJUSTE AQUI: Mude objectPosition para alinhar (ex: 'center top') e scale para zoom (ex: scale-[1.2])
+                       className={`w-full h-full object-cover object-center scale-[1.0] ${shouldDisableAnimations ? '' : 'transition-transform duration-1000 group-hover:scale-105'}`}
+                       loading="lazy"
+                   />
+                   
+                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-700" />
+                   
+                   <div className="absolute bottom-8 right-8 opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-all duration-500">
+                      <span className={`${shouldDisableBlur ? 'bg-white' : 'bg-white/90 backdrop-blur'} text-gray-900 px-6 py-3 text-xs font-bold uppercase tracking-widest flex items-center gap-2 shadow-lg`}>
+                        Ver Detalhes <ArrowRight size={14} />
+                      </span>
+                   </div>
+                </div>
+             </motion.div>
+
+             {/* TEXTO - UNION */}
+             <motion.div 
+               initial={shouldDisableAnimations ? {} : { opacity: 0, x: 50 }}
+               whileInView={shouldDisableAnimations ? {} : { opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               className="md:col-span-5 md:pl-8 space-y-8"
+             >
+                <div>
+                    <span className="text-yellow-600 font-bold tracking-widest text-xs uppercase mb-2 block">Lançamento</span>
+                    <h3 className="text-5xl font-serif text-gray-900 mb-4">UNION</h3>
+                    <p className="text-xl text-gray-500 italic font-light border-l-2 border-yellow-600 pl-4">
+                        "Rentabilidade e estilo de vida."
+                    </p>
+                </div>
+
+                <p className="text-gray-600 leading-relaxed text-base font-light">
+                    O equilíbrio perfeito no <strong>Jardim das Américas</strong>. Studios compactos de alto padrão, pensados para quem busca investir com segurança ou morar com praticidade ao lado da universidade.
+                </p>
+
+                <ul className="space-y-4 pt-4 border-t border-gray-200">
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        <BedDouble className="text-yellow-600 w-5 h-5" /> 
+                        <span>Studios Compactos</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        <Ruler className="text-yellow-600 w-5 h-5" /> 
+                        <span>19m² a 34m²</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        <Car className="text-yellow-600 w-5 h-5" /> 
+                        <span>Vaga Rotativa</span>
+                    </li>
+                </ul>
+
+                <Button 
+                  onClick={() => handleProjectClick('UNION')}
+                  className="w-full md:w-auto bg-gray-900 text-white hover:bg-yellow-600 px-10 py-4 uppercase tracking-widest text-xs font-bold transition-all duration-300"
+                >
+                    Ver Oportunidade
+                </Button>
+             </motion.div>
+          </div>
+
+          {/* === PROJETO 4: DOMUS BLACK (A Grife) === */}
+          <div className="grid md:grid-cols-12 gap-8 items-center">
+             
+             {/* TEXTO - DOMUS (Esquerda) */}
              <motion.div 
                initial={{ opacity: 0, x: -50 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               className="md:col-span-5 md:pr-8 space-y-8 order-2 md:order-1"
+             >
+                <div className="md:text-right">
+                    <span className="text-gray-900 bg-gray-200 px-3 py-1 font-bold tracking-widest text-xs uppercase mb-2 inline-block">Black Edition</span>
+                    <h3 className="text-5xl font-serif text-gray-900 mb-4">DOMUS</h3>
+                    <p className="text-xl text-gray-500 italic font-light border-r-2 border-yellow-600 pr-4 inline-block">
+                        "Um novo conceito de sofisticação urbana."
+                    </p>
+                </div>
+
+                <p className="text-gray-600 leading-relaxed text-base font-light md:text-right">
+                    Uma obra-prima assinada pelo <strong>Estúdio LF</strong>. Idealizado para o novo viver, o Domus une beleza, conforto e hiperconexão na região de maior demanda da cidade.
+                </p>
+
+                <ul className="space-y-4 pt-4 border-t border-gray-200 md:flex md:flex-col md:items-end">
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        1 Quarto <BedDouble className="text-yellow-600 w-5 h-5" /> 
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        23m² a 38m² <Ruler className="text-yellow-600 w-5 h-5" /> 
+                    </li>
+                    <li className="flex items-center gap-3 text-gray-800 font-medium">
+                        Em Construção <Calendar className="text-yellow-600 w-5 h-5" /> 
+                    </li>
+                </ul>
+
+                <div className="md:flex md:justify-end">
+                    <Button 
+                      onClick={() => handleProjectClick('DOMUS')}
+                      className="w-full md:w-auto bg-gray-900 text-white hover:bg-yellow-600 px-10 py-4 uppercase tracking-widest text-xs font-bold transition-all duration-300"
+                    >
+                        Ver Oportunidade
+                    </Button>
+                </div>
+             </motion.div>
+
+             {/* IMAGEM INTERATIVA (Direita) */}
+             <motion.div 
+               initial={{ opacity: 0, x: 50 }}
                whileInView={{ opacity: 1, x: 0 }}
                viewport={{ once: true }}
                whileHover={{ scale: 1.02 }}
                transition={{ duration: 0.4 }}
                onClick={() => handleProjectClick('DOMUS')}
-               className="md:col-span-7 relative group cursor-pointer"
+               className="md:col-span-7 relative group cursor-pointer order-1 md:order-2"
              >
                 {/* Glow Effect */}
                 <div className="absolute -inset-1 bg-yellow-600/0 group-hover:bg-yellow-600/20 blur-xl transition-all duration-500 -z-10" />
@@ -244,54 +367,12 @@ export const FeaturedProjects: React.FC = () => {
                    
                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-700" />
 
-                   <div className="absolute bottom-8 right-8 opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-all duration-500">
+                   <div className="absolute bottom-8 left-8 opacity-100 md:opacity-0 md:group-hover:opacity-100 translate-y-0 md:translate-y-4 md:group-hover:translate-y-0 transition-all duration-500">
                       <span className="bg-white/90 backdrop-blur text-gray-900 px-6 py-3 text-xs font-bold uppercase tracking-widest flex items-center gap-2 shadow-lg">
                         Ver Detalhes <ArrowRight size={14} />
                       </span>
                    </div>
                 </div>
-             </motion.div>
-
-             {/* TEXTO - DOMUS (Direita - FLIPPED) */}
-             <motion.div 
-               initial={{ opacity: 0, x: 50 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               className="md:col-span-5 md:pl-8 space-y-8"
-             >
-                <div>
-                    <span className="text-gray-900 bg-gray-200 px-3 py-1 font-bold tracking-widest text-xs uppercase mb-2 inline-block">Black Edition</span>
-                    <h3 className="text-5xl font-serif text-gray-900 mb-4">DOMUS</h3>
-                    <p className="text-xl text-gray-500 italic font-light border-l-2 border-yellow-600 pl-4">
-                        "Um novo conceito de sofisticação urbana."
-                    </p>
-                </div>
-
-                <p className="text-gray-600 leading-relaxed text-base font-light">
-                    Uma obra-prima assinada pelo <strong>Estúdio LF</strong>. Idealizado para o novo viver, o Domus une beleza, conforto e hiperconexão na região de maior demanda da cidade.
-                </p>
-
-                <ul className="space-y-4 pt-4 border-t border-gray-200">
-                    <li className="flex items-center gap-3 text-gray-800 font-medium">
-                        <BedDouble className="text-yellow-600 w-5 h-5" /> 
-                        <span>1 Quarto</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-gray-800 font-medium">
-                        <Ruler className="text-yellow-600 w-5 h-5" /> 
-                        <span>23m² a 38m²</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-gray-800 font-medium">
-                        <Calendar className="text-yellow-600 w-5 h-5" /> 
-                        <span>Em Construção</span>
-                    </li>
-                </ul>
-
-                <Button 
-                  onClick={() => handleProjectClick('DOMUS')}
-                  className="w-full md:w-auto bg-gray-900 text-white hover:bg-yellow-600 px-10 py-4 uppercase tracking-widest text-xs font-bold transition-all duration-300"
-                >
-                    Ver Oportunidade
-                </Button>
              </motion.div>
           </div>
 

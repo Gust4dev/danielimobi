@@ -240,6 +240,82 @@ export const FEATURED_PROJECTS: Record<string, ProjectDetailsType> = {
       lng: -48.9600
     }
   },
+  'UNION': {
+    id: 'UNION',
+    title: 'UNION AMÉRICAS',
+    subtitle: '"O equilíbrio perfeito entre rentabilidade e estilo de vida"',
+    location: 'Jardim das Américas',
+    description: 'Um projeto pensado para unir conforto, rentabilidade e valorização.',
+
+    fullDescription: `O UNION AMÉRICAS chega para redefinir o conceito de moradia e investimento no Jardim das Américas. Com uma localização privilegiada próxima à UniEvangélica e ao Ânima Centro Hospitalar, oferece a conveniência de ter a cidade acontecendo ao seu redor.
+    
+    A Larch Arquitetos assina este projeto atemporal, que une estúdios funcionais de 19 a 34m² a uma infraestrutura de lazer e serviços completa.
+    
+    Pensado estrategicamente para rentabilidade: ambientes planejados, áreas de convivência modernas e serviços pay-per-use garantem alta procura por locação e valorização patrimonial.`,
+    specs: [
+      { label: 'Tipologia', value: 'Studios' },
+      { label: 'Metragem', value: '19m² a 34m²' },
+      { label: 'Rentabilidade', value: 'Alta Demanda' },
+    ],
+    featureCategories: [
+      {
+        title: "Facilidades & Serviços",
+        items: [
+          "Mini Market",
+          "Lavanderia Compartilhada",
+          "Espaço Delivery",
+          "Coworking Inteligente",
+          "Espaço Podcast"
+        ],
+        icon: "Smartphone"
+      },
+      {
+        title: "Lazer & Convivência",
+        items: [
+          "Piscina com Borda Infinita",
+          "Área Gourmet",
+          "Rooftop",
+          "Garden",
+          "Hall de Entrada Moderno"
+        ],
+        icon: "Sofa"
+      },
+      {
+        title: "Saúde & Bem-estar",
+        items: [
+          "Academia Completa",
+          "Espaço CrossFit",
+          "Bicicletário"
+        ],
+        icon: "Leaf"
+      },
+      {
+        title: "Diferenciais",
+        items: [
+          "Garagem Rotativa",
+          "Carregamento Elétrico",
+          "Planta Inteligente",
+          "Baixo condomínio",
+          "Localização Universitária"
+        ],
+        icon: "ShieldCheck"
+      }
+    ],
+    features: [
+      'Studios Funcionais',
+      'Lazer no Rooftop',
+      'Coworking',
+      'Lavanderia',
+      'Mini Market',
+      'Loc. Universitária'
+    ],
+    mainImage: '/images/UNION AMERICAS/Union-Americas-32.webp',
+    gallery: Array.from({ length: 32 }, (_, i) => `/images/UNION AMERICAS/Union-Americas-${i + 1}.webp`),
+    coordinates: {
+      lat: -16.3385, // Aproximado para Jd Americas/Unievangelica
+      lng: -48.9430
+    }
+  },
   'DOMUS': {
     id: 'DOMUS',
     title: 'DOMUS BLACK',
