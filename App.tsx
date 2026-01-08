@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { Analytics } from "@vercel/analytics/react"
 
